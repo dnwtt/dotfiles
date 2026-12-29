@@ -17,3 +17,9 @@
 
 # lazy.nvim
 lazy-lock.json
+
+# Host-specific instantiated configs containing secrets
+hosts/**/auto_smb
+hosts/**/forgejo-runner/config.yml
+hosts/**/com.apollo.beszel.plist
+HANDOFF.md

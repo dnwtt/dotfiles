@@ -1,0 +1,24 @@
+# Minimal system-wide Homebrew bundle for apollo (managed by admin user `daniel`).
+# Dev/CI/agent runtimes and CLI utilities live in `mise/.config/mise/config.toml`.
+# Apply:   brew bundle --file=hosts/apollo/Brewfile
+# Dry-run: brew bundle cleanup --file=hosts/apollo/Brewfile
+# Prune:   brew bundle cleanup --file=hosts/apollo/Brewfile --force
+
+tap "multica-ai/tap"
+
+# Core runtime & service binaries
+brew "mise"
+brew "beszel-agent"
+brew "forgejo-runner"
+brew "multica-ai/tap/multica", trusted: true
+brew "gitea-cli" # used by forgejo-runner jobs (GITEA_CLI_HOST / GITEA_TOKEN); not in mise registry
+
+# Dotfiles & system monitoring
+brew "stow"
+brew "btop"
+brew "ncdu"
+
+# Media utilities & server
+brew "ffmpeg"
+brew "media-info"
+cask "plex-media-server"

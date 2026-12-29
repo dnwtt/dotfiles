@@ -1,0 +1,59 @@
+# `apollo` Headless Mac Mini IaC
+
+Declarative configuration for the headless Mac mini server (`apollo` standard service user + `daniel` SSH-only admin). Designed to be reused directly when migrating to a new Mac mini (e.g. M6 32 GB / 512 GB).
+
+> **Note:** `hosts/` is **not** a GNU Stow package — never run `stow hosts`.
+
+## Architecture
+
+- **`daniel` (Admin, SSH-only):** Owns `/opt/homebrew`, installs minimal system packages from [`Brewfile`](./Brewfile), manages `/etc/auto_*` and `/Library/LaunchDaemons`.
+- **`apollo` (Standard non-admin user):** Runs Plex Media Server, Forgejo iOS Runner, Multica daemon, Beszel agent, and weekly cleanup via `/Library/LaunchDaemons/com.apollo.*.plist`.
+- **Toolchain split:**
+  - System-wide essentials: [`Brewfile`](./Brewfile)
+  - Per-user dev/CI/agent toolchain: stowed [`mise/.config/mise/config.toml`](../../mise/.config/mise/config.toml)
+- **NAS mount:** Read-only `autofs` SMB mount at `/Users/apollo/media` from `hades.home.arpa/media`.
+
+## Fresh Bootstrap (e.g., New Mac Mini)
+
+1. **Homebrew (as `daniel`):**
+   ```sh
+   brew bundle --file=hosts/apollo/Brewfile
+   ```
+2. **Create standard user `apollo`** (System Settings or `sysadminctl`), enable SSH, copy `~/.ssh/authorized_keys`, clone `~/.dotfiles` as `apollo`, and stow user configs (stowing `mise` alongside `zsh` ensures `~/.config` is unfolded into a real directory):
+   ```sh
+   cd ~/.dotfiles
+   stow -R -t ~ zsh starship gitconfig mise
+   mise install
+   ```
+3. **Configure `autofs` SMB mount (as `daniel` with `sudo`):**
+   - Render [`autofs/auto_smb.template`](./autofs/auto_smb.template) with the URL-encoded SMB password into `/etc/auto_smb` (`root:wheel`, `0600`).
+   - Append [`autofs/auto_master.snippet`](./autofs/auto_master.snippet) to `/etc/auto_master`.
+   - Create mountpoint & activate:
+     ```sh
+     sudo -u apollo mkdir -p /Users/apollo/media
+     sudo automount -vc
+     ls /Users/apollo/media
+     ```
+4. **Install service configs & LaunchDaemons (as `daniel` with `sudo`):**
+   - Place live `/Users/apollo/.config/forgejo-runner/config.yml` (`apollo:staff`, `0600`) from [`forgejo-runner/config.yml.template`](./forgejo-runner/config.yml.template).
+   - Install non-secret plists (`0644`, `root:wheel`) and rendered `com.apollo.beszel.plist` (`0600`, `root:wheel`) into `/Library/LaunchDaemons/`:
+     ```sh
+     sudo install -o root -g wheel -m 644 hosts/apollo/launchd/com.apollo.plex.plist /Library/LaunchDaemons/
+     sudo install -o root -g wheel -m 644 hosts/apollo/launchd/com.apollo.forgejo-runner.plist /Library/LaunchDaemons/
+     sudo install -o root -g wheel -m 644 hosts/apollo/launchd/com.apollo.multica.plist /Library/LaunchDaemons/
+     sudo install -o root -g wheel -m 644 hosts/apollo/launchd/com.apollo.cleanup.plist /Library/LaunchDaemons/
+     # Plus rendered com.apollo.beszel.plist (mode 600)
+     ```
+   - Bootstrap all services:
+     ```sh
+     for p in plex forgejo-runner multica beszel cleanup; do
+       sudo launchctl bootstrap system "/Library/LaunchDaemons/com.apollo.${p}.plist"
+     done
+     ```
+5. **Harden macOS headless settings:**
+   ```sh
+   sudo ./hosts/apollo/scripts/harden-headless.sh
+   # On M6 32 GB:
+   # sudo XCODE_MAX_COMPILE_TASKS=8 ./hosts/apollo/scripts/harden-headless.sh
+   ```
+   On M6 32 GB, you can also raise `--max-concurrent-tasks` in [`launchd/com.apollo.multica.plist`](./launchd/com.apollo.multica.plist) from `1` to `2`–`4`.

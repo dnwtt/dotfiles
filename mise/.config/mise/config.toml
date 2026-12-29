@@ -1,0 +1,25 @@
+# Global declarative toolchain managed by mise (stowed to ~/.config/mise/config.toml)
+# LaunchDaemons must include ~/.local/share/mise/shims first in PATH.
+
+[tools]
+node = "lts"
+bun = "latest"
+python = "3.13"
+uv = "latest"
+
+# CLI & search utilities
+ripgrep = "latest"
+fd = "latest"
+fzf = "latest"
+bat = "latest"
+starship = "latest"
+zoxide = "latest"
+fastfetch = "latest"
+
+# Native build tooling (macOS Xcode CLT provides /usr/bin/make)
+cmake = "latest"
+ninja = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "python"]
+auto_install = false

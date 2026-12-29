@@ -5,7 +5,7 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/). E
 ## Structure
 
 - One directory per tool (e.g. `nvim/`), mirroring the home directory layout inside it: `nvim/.config/nvim/...` → `~/.config/nvim/...`.
-- `.luarc.json` and `.pi/` are repo-local tooling config for agents/LSP — they are not stow packages; never stow them.
+- `.luarc.json`, `.pi/`, and `hosts/` are repo-local tooling / machine-specific IaC directories — they are not stow packages; never stow them.
 - This repo is the source of truth. Never edit config directly in `~/.config` unless you've confirmed it is not a symlink into this repo.
 
 ## Stow commands

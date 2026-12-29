@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: substitute <BESZEL_PUBLIC_KEY> and <BESZEL_TOKEN> when installing to /Library/LaunchDaemons/com.apollo.beszel.plist (chmod 600, root:wheel). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.apollo.beszel</string>
+
+  <key>UserName</key>
+  <string>apollo</string>
+  <key>GroupName</key>
+  <string>staff</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/opt/beszel-agent/bin/beszel-agent</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/apollo</string>
+    <key>DATA_DIR</key>
+    <string>/Users/apollo/.local/share/beszel-agent</string>
+    <key>DISABLE_SSH</key>
+    <string>true</string>
+    <key>HUB_URL</key>
+    <string>https://beszel.exzo.net</string>
+    <key>KEY</key>
+    <string>&lt;BESZEL_PUBLIC_KEY&gt;</string>
+    <key>TOKEN</key>
+    <string>&lt;BESZEL_TOKEN&gt;</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>TimeOut</key>
+  <integer>5</integer>
+
+  <key>StandardOutPath</key>
+  <string>/Users/apollo/Library/Logs/beszel-agent.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/apollo/Library/Logs/beszel-agent.log</string>
+</dict>
+</plist>

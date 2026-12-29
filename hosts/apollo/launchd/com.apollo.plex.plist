@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.apollo.plex</string>
+
+  <key>UserName</key>
+  <string>apollo</string>
+  <key>GroupName</key>
+  <string>staff</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Applications/Plex Media Server.app/Contents/MacOS/Plex Media Server</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/apollo</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/apollo</string>
+    <key>USER</key>
+    <string>apollo</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+    <key>PATH</key>
+    <string>/Users/apollo/.local/share/mise/shims:/Users/apollo/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+  <!-- Standard priority so macOS does not throttle VideoToolbox hardware transcoding -->
+  <key>ProcessType</key>
+  <string>Standard</string>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+
+  <key>StandardOutPath</key>
+  <string>/Users/apollo/Library/Logs/plex-launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/apollo/Library/Logs/plex-launchd.log</string>
+</dict>
+</plist>

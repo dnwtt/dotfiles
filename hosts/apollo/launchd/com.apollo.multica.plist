@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.apollo.multica</string>
+
+  <key>UserName</key>
+  <string>apollo</string>
+  <key>GroupName</key>
+  <string>staff</string>
+
+  <!-- Required for headless codesign / security Keychain access -->
+  <key>SessionCreate</key>
+  <true/>
+
+  <!-- Lower CPU priority than Plex transcoding -->
+  <key>Nice</key>
+  <integer>10</integer>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/multica</string>
+    <string>daemon</string>
+    <string>start</string>
+    <string>--foreground</string>
+    <!-- Non-admin apollo cannot self-update Homebrew binaries -->
+    <string>--no-auto-update</string>
+    <!-- 8 GB RAM guardrail; raise on M6 32 GB -->
+    <string>--max-concurrent-tasks</string>
+    <string>1</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/apollo</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/apollo</string>
+    <key>USER</key>
+    <string>apollo</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+    <key>MULTICA_DAEMON_LAUNCHD_JOB</key>
+    <string>com.apollo.multica</string>
+    <key>PATH</key>
+    <string>/Users/apollo/.local/share/mise/shims:/Users/apollo/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>ThrottleInterval</key>
+  <integer>15</integer>
+
+  <key>SoftResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key>
+    <integer>8192</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/apollo/Library/Logs/multica-daemon.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/apollo/Library/Logs/multica-daemon.err.log</string>
+</dict>
+</plist>

@@ -1,0 +1,57 @@
+# Template for /Users/apollo/.config/forgejo-runner/config.yml (chmod 600, owned by apollo:staff)
+# Never commit real tokens.
+
+log:
+  level: info
+  job_level: info
+
+runner:
+  file: .runner
+  capacity: 1
+  envs:
+    FORGEJO_REGISTRY: forge.exzo.net
+    FORGEJO_URL: https://forge.exzo.net/
+    GITEA_CLI_HOST: "https://forge.exzo.net/"
+    GITEA_CLI_USER: "forge"
+    GITEA_TOKEN: "<FORGEJO_GITEA_TOKEN>"
+  env_file: .env
+  timeout: 15m
+  shutdown_timeout: 10s
+  insecure: false
+  fetch_timeout: 30s
+  fetch_interval: 10s
+  report_interval: 1s
+  labels:
+    - macos-arm64:host
+
+cache:
+  enabled: true
+  port: 0
+  dir: ""
+  external_server: ""
+  secret: ""
+  secret_url: ""
+  host: ""
+  proxy_port: 0
+  actions_cache_url_override: ""
+
+container:
+  network: ""
+  enable_ipv6: false
+  privileged: false
+  options: "--memory=20g --cpus=4"
+  workdir_parent:
+  valid_volumes: []
+  docker_host: "-"
+  force_pull: false
+  force_rebuild: false
+
+host:
+  workdir_parent:
+
+server:
+  connections:
+    forgejo:
+      url: "https://forge.exzo.net/"
+      uuid: "<FORGEJO_RUNNER_UUID>"
+      token: "<FORGEJO_RUNNER_TOKEN>"
