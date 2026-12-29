@@ -2,7 +2,6 @@
 ---@field leader string
 ---@field colorscheme? string
 ---@field options table<string, any>
----@field plugins ExzoPluginSpec[]
 
 local M = {}
 

@@ -56,6 +56,7 @@ local defaults = {
   wrap = false, -- don't soft-wrap long lines; they extend beyond the screen
 }
 
+---@param opts? ExzoConfig
 function M.setup(opts)
   vim.g.mapleader = opts.leader
   vim.g.maplocalleader = opts.leader

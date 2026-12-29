@@ -16,7 +16,7 @@ fi
 alias ..='cd ..'
 
 # Safety nets
-alias rm='rm -i'
+alias rm='rm -I'
 alias cp='cp -i'
 alias mv='mv -i'
 

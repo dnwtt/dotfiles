@@ -14,3 +14,6 @@
 
 # ZSH Drop-in customization
 90-local.zsh
+
+# lazy.nvim
+lazy-lock.json

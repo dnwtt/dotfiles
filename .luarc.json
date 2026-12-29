@@ -2,7 +2,7 @@
   "runtime.version": "LuaJIT",
   "workspace.library": ["$VIMRUNTIME"],
   "workspace.checkThirdParty": false,
-  "diagnostics.globals": ["vim"],
+  "diagnostics.globals": ["vim", "Snacks"],
   "format.defaultConfig": {
     "indent_style": "space",
     "indent_size": "2"

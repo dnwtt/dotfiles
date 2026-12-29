@@ -1,5 +1,1 @@
-require("exzo").setup({
-  plugins = {
-    "catppuccin"
-  },
-})
+require("exzo").setup({})
