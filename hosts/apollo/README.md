@@ -50,6 +50,14 @@ Declarative configuration for the headless Mac mini server (`apollo` standard se
        sudo launchctl bootstrap system "/Library/LaunchDaemons/com.apollo.${p}.plist"
      done
      ```
+   - Claim the fresh Plex instance headlessly:
+     ```sh
+     sudo ./hosts/apollo/scripts/claim-plex.sh
+     ```
+   - Grant **Full Disk Access** to `/Applications/Plex Media Server.app` (one-time, as admin `daniel` via Screen Sharing: **System Settings → Privacy & Security → Full Disk Access** → `+` → `/Applications/Plex Media Server.app` → toggle ON), then restart Plex so the headless `LaunchDaemon` can read `/Users/apollo/media` without macOS TCC `kTCCServiceSystemPolicyNetworkVolumes` denials:
+     ```sh
+     sudo launchctl kickstart -k system/com.apollo.plex
+     ```
 5. **Harden macOS headless settings:**
    ```sh
    sudo ./hosts/apollo/scripts/harden-headless.sh
@@ -57,3 +65,9 @@ Declarative configuration for the headless Mac mini server (`apollo` standard se
    # sudo XCODE_MAX_COMPILE_TASKS=8 ./hosts/apollo/scripts/harden-headless.sh
    ```
    On M6 32 GB, you can also raise `--max-concurrent-tasks` in [`launchd/com.apollo.multica.plist`](./launchd/com.apollo.multica.plist) from `1` to `2`–`4`.
+
+## Operational Notes
+
+- **macOS `audiomxd` headless spin-loop workaround:** On macOS 27.2.1 with zero console users logged in, `audiomxd` (`BTAudioRoutingRequest`) + `configd` can enter a spin-loop (~100% CPU + Unified Log flood). If observed, enable **System Settings → Users & Groups → Automatic login → `apollo`** into a stripped-down GUI (solid black wallpaper, no iCloud/Siri/widgets, `displaysleep 1`; `daniel` stays SSH-only).
+- **Plex library guardrails:** Disable **Empty trash automatically after every scan** (protects metadata during NAS reboots), set **Generate video preview thumbnails** to **Never**, schedule Butler maintenance `01:00–03:30` (clear of `com.apollo.cleanup` at Sunday `04:00`), and keep **DLNA** disabled.
+- **Beszel alerts:** Swap > 2 GB, `/` disk > 80%, RAM > 85%, sustained Load > 4.
