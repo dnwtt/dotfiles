@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.apollo.mount-media</string>
+
+  <!-- Runs as root to read /etc/apollo-smb.env (0600); script drops privileges
+       to apollo strictly for mount_smbfs. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/libexec/apollo-mount-media.sh</string>
+  </array>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>60</integer>
+
+  <key>StandardOutPath</key>
+  <string>/var/log/apollo-mount-media.log</string>
+  <key>StandardErrorPath</key>
+  <string>/var/log/apollo-mount-media.log</string>
+</dict>
+</plist>

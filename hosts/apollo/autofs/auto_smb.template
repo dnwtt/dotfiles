@@ -1,9 +1,0 @@
-# Install as /etc/auto_smb owned by root:wheel with mode 0600 so non-admin `apollo`
-# cannot read the SMB credentials:
-#   sudo install -o root -g wheel -m 600 /path/to/auto_smb /etc/auto_smb
-# Append hosts/apollo/autofs/auto_master.snippet to /etc/auto_master, then activate:
-#   sudo automount -vc
-#
-# Mounts read-only outside /Volumes/ (avoids diskarbitrationd conflicts and prevents
-# CI jobs / coding agents under `apollo` from modifying NAS media).
-/Users/apollo/media -fstype=smbfs,soft,rdonly,nopassprompt,nobrowse,filemode=0444,dirmode=0555 ://media:<URL_ENCODED_PASSWORD>@hades.home.arpa/media
